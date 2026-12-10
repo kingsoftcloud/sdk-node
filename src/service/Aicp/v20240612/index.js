@@ -45,6 +45,7 @@ module.exports = class Client extends BaseClient {
         VolumeChargeType: "String",
         ProjectId: "String",
         VolumeQuota: "Int",
+        KceVersion: "String",
       },
     },
     CreateStorageConfig: {
@@ -250,6 +251,7 @@ module.exports = class Client extends BaseClient {
         Filter: "Filter",
         QueueId: "String",
         EnableVolume: "Boolean",
+        Scope: "String",
       },
     },
     CreateNotebook: {
@@ -1259,6 +1261,7 @@ module.exports = class Client extends BaseClient {
       paramsType: {
         InferenceId: "Filter",
         Filter: "Filter",
+        Scope: "String",
         PageSize: "Int",
         Page: "Int",
       },
@@ -2690,12 +2693,12 @@ module.exports = class Client extends BaseClient {
           Action: "ModifyAccessGroupMemberRole",
         },
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Type": "application/json",
         },
       },
       paramsType: {
         AccessGroupId: "String",
-        UserId: "String",
+        KsyunUserId: "String",
         Permission: "String",
       },
     },
@@ -3101,6 +3104,39 @@ module.exports = class Client extends BaseClient {
         },
         headers: {
           "Content-Type": "application/json",
+        },
+      },
+      paramsType: {},
+    },
+    BatchModifyQueueUserQuota: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2024-06-12",
+          Action: "BatchModifyQueueUserQuota",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        QueueId: "String",
+        QuotaItems: "Array",
+      },
+    },
+    GetKsxcConnection: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2024-06-12",
+          Action: "GetKsxcConnection",
+        },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
         },
       },
       paramsType: {},

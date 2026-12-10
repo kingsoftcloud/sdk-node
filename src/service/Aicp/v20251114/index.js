@@ -565,6 +565,8 @@ module.exports = class Client extends BaseClient {
         McpRuntimeConfig: "Object",
         HttpApiConfig: "String",
         McpType: "String",
+        AccessType: "String",
+        NetworkConfig: "Object",
       },
     },
     DescribeMcpServers: {
@@ -1334,6 +1336,133 @@ module.exports = class Client extends BaseClient {
         DatasetId: "String",
         DocumentId: "String",
         Items: "Array",
+      },
+    },
+    DescribeMemorySummaryStats: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2025-11-14",
+          Action: "DescribeMemorySummaryStats",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        MemoryCollectionId: "String",
+        MemoryUserId: "String",
+      },
+    },
+    ListMemorySummaryUsers: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2025-11-14",
+          Action: "ListMemorySummaryUsers",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        MemoryCollectionId: "String",
+        UserIdKeyword: "String",
+        SortBy: "String",
+        SortOrder: "String",
+        Page: "Int",
+        PageSize: "Int",
+      },
+    },
+    DescribeMemorySummaryArtifactFields: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2025-11-14",
+          Action: "DescribeMemorySummaryArtifactFields",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        MemoryCollectionId: "String",
+        Kind: "String",
+        DefinitionKey: "String",
+      },
+    },
+    DescribeMemorySummaryArtifacts: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2025-11-14",
+          Action: "DescribeMemorySummaryArtifacts",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        MemoryCollectionId: "String",
+        MemoryUserId: "String",
+        Kind: "String",
+        DefinitionKey: "String",
+        Page: "Int",
+        PageSize: "Int",
+      },
+    },
+    DescribeMemorySummary: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2025-11-14",
+          Action: "DescribeMemorySummary",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        MemoryCollectionId: "String",
+        MemoryUserId: "String",
+        Kind: "String",
+        DefinitionKey: "String",
+      },
+    },
+    ImportKcbaseDocuments: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2025-11-14",
+          Action: "ImportKcbaseDocuments",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        DatasetId: "String",
+        SourceType: "String",
+        Ks3Paths: "Array",
+        Ks3Files: "Array",
+        WpsFiles: "Array",
+        WpsUrls: "Array",
+        Publinks: "Array",
+        Ks3Credential: "Object",
+        ParserId: "String",
+        SecurityProcessingEnabled: "Boolean",
       },
     },
   };

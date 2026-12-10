@@ -37,7 +37,6 @@ module.exports = class Client extends BaseClient {
         QueueName: "String",
         Framework: "String",
         AccessType: "String",
-        SelfHealing: "Boolean",
         MaxRuntimeHour: "Long",
         JobRunOnCPU: "Boolean",
         SupportTensorboard: "Boolean",
@@ -50,6 +49,8 @@ module.exports = class Client extends BaseClient {
         EntryPointCommand: "String",
         UseIdleResource: "Boolean",
         EnableRDMADepsCheck: "Boolean",
+        SelfHealing: "Boolean",
+        SelfHealingConfigs: "Object",
       },
     },
     DescribeTrainJobs: {
@@ -76,6 +77,7 @@ module.exports = class Client extends BaseClient {
         UseIdleResource: "Boolean",
         SortKey: "String",
         Sort: "String",
+        Scope: "String",
       },
     },
     ModifyModelAccess: {

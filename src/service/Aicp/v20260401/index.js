@@ -50,6 +50,7 @@ module.exports = class Client extends BaseClient {
         KecConfig: "Object",
         PreheatConfig: "Object",
         InstanceQuota: "Int",
+        RuntimeBackend: "String",
       },
     },
     UpdateSandboxTemplate: {
@@ -141,6 +142,7 @@ module.exports = class Client extends BaseClient {
         TemplateName: "String",
         PageNum: "Int",
         PageSize: "Int",
+        RuntimeBackend: "String",
       },
     },
     GetSandboxTemplateList: {
@@ -161,6 +163,7 @@ module.exports = class Client extends BaseClient {
         TemplateName: "String",
         PageNum: "Int",
         PageSize: "Int",
+        RuntimeBackend: "String",
       },
     },
     StartSandboxInstance: {
@@ -308,6 +311,130 @@ module.exports = class Client extends BaseClient {
       },
       paramsType: {
         ImageCacheId: "String",
+      },
+    },
+    CreateSandboxSnapshot: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2026-04-01",
+          Action: "CreateSandboxSnapshot",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        InstanceId: "String",
+        InstanceQuota: "Int",
+      },
+    },
+    DeleteSandboxSnapshot: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2026-04-01",
+          Action: "DeleteSandboxSnapshot",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        SnapshotId: "String",
+      },
+    },
+    UpdateSandboxSnapshot: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2026-04-01",
+          Action: "UpdateSandboxSnapshot",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        SnapshotId: "String",
+        InstanceQuota: "Int",
+      },
+    },
+    GetSnapshotSourceInstance: {
+      url: "/",
+      method: "GET",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2026-04-01",
+          Action: "GetSnapshotSourceInstance",
+        },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+      },
+      paramsType: {
+        SnapshotId: "String",
+      },
+    },
+    StartSandboxInstanceSnapshot: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2026-04-01",
+          Action: "StartSandboxInstanceSnapshot",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        SnapshotId: "String",
+        Timeout: "Int",
+        Envs: "Array",
+      },
+    },
+    PauseSandboxInstance: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2026-04-01",
+          Action: "PauseSandboxInstance",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        InstanceId: "String",
+      },
+    },
+    ResumeSandboxInstance: {
+      url: "/",
+      method: "POST",
+      responseMode: 0,
+      config: {
+        query: {
+          Version: "2026-04-01",
+          Action: "ResumeSandboxInstance",
+        },
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+      paramsType: {
+        InstanceId: "String",
+        Timeout: "Int",
       },
     },
     CreateSandboxInstanceCommit: {
